@@ -9,6 +9,7 @@ Buying a car can be daunting and require a lot of research beforehand, but Car D
 There will be two main interface windows. The first is a general browsing area to allow users to view and filter for cars. The second will provide analytical information such as value depreciation for certain models or price differences based on mileage.
 
 ## Project Outline/Plan
+
 **Interface Plan**
 * Main Browsing Page: The first interface will be the browsing area, it will be pretty simple with a few filters and a list of cars that show up.
 ![Main Browsing Area Mock](images/BrowseCarsMock.png)
