@@ -37,6 +37,7 @@ def format_listing(listing: dict[str, Any]) -> dict[str, Any] | None:
         "year": vehicle.get("year"),
         "make": vehicle.get("make"),
         "model": vehicle.get("model"),
+        "trim": vehicle.get("trim"),
         "mileage": retail.get("miles"),
         "price": retail.get("price"),
         "location": _location(retail, listing),
@@ -73,6 +74,10 @@ def format_car_details(response: dict[str, Any]) -> dict[str, Any]:
         "city": retail.get("city"),
         "location": _location(retail, listing),
         "make": make,
+        "model": model,
+        "trim": vehicle.get("trim"),
+        "listed_at": listing.get("createdAt"),
+        "link": retail.get("vdp") or listing.get("@id"),
         "price": retail.get("price"),
         "type": vehicle.get("type") or vehicle.get("bodyStyle"),
         "url": retail.get("carfaxUrl"),
@@ -134,8 +139,3 @@ async def get_car(car_id: str) -> dict[str, Any]:
         response = await client.get(f"/listings/{car_id}", headers=_headers())
         response.raise_for_status()
         return format_car_details(response.json())
-
-
-async def get_listing_by_vin(vin: str) -> dict[str, Any]:
-    """Backward-compatible alias for fetching a listing by VIN."""
-    return await get_car(vin)

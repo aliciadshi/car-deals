@@ -9,14 +9,6 @@ import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter
 
 
-ANNUAL_DROP = 3_000
-
-
-def depreciation_values(msrp: int, years: int = 5) -> list[int]:
-    """Resale value after each year, dropping a fixed amount from MSRP."""
-    return [max(msrp - ANNUAL_DROP * year, 0) for year in range(years + 1)]
-
-
 def _money_tick(value: float, _position: int) -> str:
     return f"${value / 1000:.0f}k"
 
@@ -46,17 +38,20 @@ def _style(ax: plt.Axes) -> None:
     ax.tick_params(colors="#6b7280", labelsize=8, length=0)
 
 
-def depreciation_chart(msrp: int) -> str:
-    labels = ["MSRP", "1 yr", "2 yr", "3 yr", "4 yr", "5 yr"]
-    values = depreciation_values(msrp)
+def depreciation_chart(data: dict) -> str:
+    points = data["points"]
+    labels = [f"{point['age']} yr" for point in points]
+    values = [point["value"] if point["value"] is not None else float("nan") for point in points]
 
     fig, ax = plt.subplots(figsize=(5.56, 2.72), dpi=120)
     bars = ax.bar(labels, values, color="#334155", width=0.62)
-    ax.set_ylim(0, max(values) * 1.15)
+    ax.set_ylim(0, max((point["value"] for point in points if point["value"] is not None), default=1) * 1.15)
+    if not data["sample_size"]:
+        ax.text(0.5, 0.5, "No comparable price data", transform=ax.transAxes, ha="center")
     ax.yaxis.set_major_formatter(FuncFormatter(_money_tick))
     ax.bar_label(
         bars,
-        labels=[f"${value / 1000:.0f}k" for value in values],
+        labels=[f"${point['value'] / 1000:.0f}k" if point["value"] is not None else "" for point in points],
         padding=3,
         fontsize=8,
         color="#6b7280",
