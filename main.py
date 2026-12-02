@@ -3,7 +3,7 @@ import math
 
 import httpx
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
@@ -30,13 +30,9 @@ app.mount(
 )
 
 
-@app.get("/", response_class=HTMLResponse)
-async def home(request: Request):
-    return templates.TemplateResponse(
-        request=request,
-        name="index.html",
-        context={"title": "Car Deals"},
-    )
+@app.get("/")
+async def home():
+    return RedirectResponse(url="/browse")
 
 
 @app.get("/browse", response_class=HTMLResponse)

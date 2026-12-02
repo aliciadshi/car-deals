@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Work+Sans:wght@400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="/detail-static/detail.css">
+    <link rel="stylesheet" href="/detail-static/message-modal.css">
 </head>
 <body>
     <main class="detail">
@@ -21,9 +22,12 @@
                 <h1>{{ title }}</h1>
                 <p class="subtitle">{{ subtitle }}</p>
             </div>
-            <div class="asking-price">
-                <p>ASKING PRICE</p>
-                <p class="price">{{ format_money(car.price) }}</p>
+            <div class="header-actions">
+                <button type="button" id="generate-lowball-btn" class="offer-button" data-vin="{{ car.vin }}">Generate lowball message</button>
+                <div class="asking-price">
+                    <p>ASKING PRICE</p>
+                    <p class="price">{{ format_money(car.price) }}</p>
+                </div>
             </div>
         </header>
 
@@ -98,6 +102,25 @@
         </section>
         {% endif %}
     </main>
-    <script src="/detail-static/detail.js" defer></script>
+    {% if car %}
+    <dialog id="lowball-modal" class="message-modal" aria-labelledby="lowball-modal-title">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="lowball-modal-title">Lowball message</h2>
+                <button type="button" id="close-modal-btn" class="modal-close" aria-label="Close popup">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="message-error" class="modal-error" role="alert" hidden></p>
+                <div class="message-box">
+                    <div class="message-box-bar">
+                        <button type="button" id="copy-message-btn" class="copy-button" disabled>Copy</button>
+                    </div>
+                    <p id="generated-message" class="generated-message" aria-live="polite"></p>
+                </div>
+            </div>
+        </div>
+    </dialog>
+    {% endif %}
+    <script src="/detail-static/detail.js?v=2" defer></script>
 </body>
 </html>
