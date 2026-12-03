@@ -83,22 +83,18 @@
                 <span>Mileage</span>
                 <span>Price</span>
                 <span>Location</span>
-                <span>Compare</span>
             </div>
-            <form id="compare-form">
-                {% for item in similar %}
-                <label class="similar-row">
-                    <span>{{ item.year or "—" }}</span>
-                    <span>{{ item.make }} {{ item.model }}</span>
-                    <span>{{ format_miles(item.mileage) }}</span>
-                    <span>{{ format_money(item.price) }}</span>
-                    <span>{{ item.location or "—" }}</span>
-                    <span class="compare"><input type="checkbox" name="compare" aria-label="Compare {{ item.year }} {{ item.make }} {{ item.model }}"></span>
-                </label>
-                {% else %}
-                <p class="chart-subtitle">No similar listings are for sale.</p>
-                {% endfor %}
-            </form>
+            {% for item in similar %}
+            <a class="similar-row" href="/detail?vin={{ item.vin | urlencode }}">
+                <span>{{ item.year or "—" }}</span>
+                <span>{{ item.make }} {{ item.model }}</span>
+                <span>{{ format_miles(item.mileage) }}</span>
+                <span>{{ format_money(item.price) }}</span>
+                <span>{{ item.location or "—" }}</span>
+            </a>
+            {% else %}
+            <p class="chart-subtitle">No similar listings are for sale.</p>
+            {% endfor %}
         </section>
         {% endif %}
     </main>
@@ -121,6 +117,6 @@
         </div>
     </dialog>
     {% endif %}
-    <script src="/detail-static/detail.js?v=2" defer></script>
+    <script src="/detail-static/detail.js?v=3" defer></script>
 </body>
 </html>

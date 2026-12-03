@@ -16,32 +16,60 @@
             <form id="filter-form">
                 <label class="field">
                     <span>Zip Code</span>
-                    <input type="text" name="zip" value="95121" autocomplete="postal-code">
+                    <input type="text" name="zip" value="95121" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" autocomplete="postal-code" spellcheck="false" aria-label="Zip code">
                 </label>
-                <label class="field">
-                    <span>Radius</span>
-                    <input type="text" name="radius" value="50 mi">
-                </label>
-                <label class="field">
-                    <span>Price range</span>
-                    <input type="text" name="price" value="$5,000 – $45,000">
-                </label>
+                <div class="field">
+                    <div class="field-head">
+                        <span id="radius-label">Radius</span>
+                        <output id="radius-value" for="radius">50 mi</output>
+                    </div>
+                    <input id="radius" type="range" name="radius" min="10" max="500" step="10" value="50" aria-labelledby="radius-label" style="--fill: 8.16%">
+                </div>
+                <div class="field">
+                    <span id="price-label">Price range</span>
+                    <div class="pair" role="group" aria-labelledby="price-label">
+                        <input type="text" name="price_min" value="5000" inputmode="numeric" maxlength="8" placeholder="Min" autocomplete="off" spellcheck="false" aria-label="Minimum price">
+                        <span class="pair-sep" aria-hidden="true">–</span>
+                        <input type="text" name="price_max" value="45000" inputmode="numeric" maxlength="8" placeholder="Max" autocomplete="off" spellcheck="false" aria-label="Maximum price">
+                    </div>
+                </div>
                 <label class="field">
                     <span>Make</span>
-                    <input type="text" name="make" value="Any make">
+                    <input type="text" name="make" placeholder="Any make" autocomplete="off">
                 </label>
                 <label class="field">
                     <span>Model</span>
-                    <input type="text" name="model" value="Any model">
+                    <input type="text" name="model" placeholder="Any model" autocomplete="off">
                 </label>
-                <label class="field">
-                    <span>Year</span>
-                    <input type="text" name="year" value="2001 – 2026">
-                </label>
-                <label class="field">
-                    <span>Max mileage</span>
-                    <input type="text" name="mileage" value="Up to 150,000 mi">
-                </label>
+                <div class="field">
+                    <span id="year-label">Year</span>
+                    <div class="pair" role="group" aria-labelledby="year-label">
+                        <select name="year_min" aria-label="Minimum year">
+                            {% for year in range(2026, 1979, -1) %}
+                            <option value="{{ year }}"{% if year == 2001 %} selected{% endif %}>{{ year }}</option>
+                            {% endfor %}
+                        </select>
+                        <span class="pair-sep" aria-hidden="true">–</span>
+                        <select name="year_max" aria-label="Maximum year">
+                            {% for year in range(2026, 1979, -1) %}
+                            <option value="{{ year }}"{% if year == 2026 %} selected{% endif %}>{{ year }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="field-head">
+                        <span id="mileage-label">Mileage</span>
+                        <output id="mileage-value" for="mileage-min mileage-max">0 – 150,000 mi</output>
+                    </div>
+                    <div class="dual-range">
+                        <div class="dual-range-track" aria-hidden="true">
+                            <div class="dual-range-fill" id="mileage-fill" style="left: 0%; width: 50%"></div>
+                        </div>
+                        <input id="mileage-min" type="range" name="mileage_min" min="0" max="300000" step="1000" value="0" aria-label="Minimum mileage">
+                        <input id="mileage-max" type="range" name="mileage_max" min="0" max="300000" step="1000" value="150000" aria-label="Maximum mileage">
+                    </div>
+                </div>
                 <button type="submit" class="apply">Apply filters</button>
                 <button type="button" id="reset-filters" class="reset">Reset filters</button>
             </form>
@@ -62,6 +90,6 @@
             <p id="empty-state" class="empty-state" hidden>No cars match these filters.</p>
         </main>
     </div>
-    <script src="/browse-static/browse.js" defer></script>
+    <script src="/browse-static/browse.js?v=3" defer></script>
 </body>
 </html>
