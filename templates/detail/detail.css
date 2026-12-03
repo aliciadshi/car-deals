@@ -220,33 +220,20 @@ body {
 .similar-columns span:nth-child(5),
 .similar-row span:nth-child(5) { width: 180px; }
 
-.similar-columns span:nth-child(6),
-.similar-row span:nth-child(6) { width: 54px; }
-
 .similar-row span:first-child { margin-left: 0; }
 
-.compare {
-    display: flex;
-    justify-content: flex-end;
+a.similar-row {
+    color: inherit;
+    text-decoration: none;
 }
 
-.compare input {
-    width: 15px;
-    height: 15px;
-    margin: 0;
-    border: 1px solid #d1d5db;
-    border-radius: 2px;
-    background: #ffffff;
-    appearance: none;
+a.similar-row:hover {
+    background: #f9fafb;
 }
 
-.compare input:checked {
-    border-color: #111827;
-    background: #111827;
-    box-shadow: inset 0 0 0 2px #ffffff;
-}
-
-.compare input:focus-visible {
+a.similar-row:focus-visible {
+    position: relative;
+    z-index: 1;
     outline: 2px solid #111827;
-    outline-offset: 1px;
+    outline-offset: -2px;
 }
