@@ -79,6 +79,7 @@ def format_car_details(response: dict[str, Any]) -> dict[str, Any]:
         "listed_at": listing.get("createdAt"),
         "link": retail.get("vdp") or listing.get("@id"),
         "price": retail.get("price"),
+        "image": retail.get("primaryImage"),
         "type": vehicle.get("type") or vehicle.get("bodyStyle"),
         "url": retail.get("carfaxUrl"),
         "used": retail.get("used"),

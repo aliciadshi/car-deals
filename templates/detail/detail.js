@@ -76,7 +76,7 @@ if (generateBtn && modal && closeBtn && copyBtn && messageEl && errorEl) {
     }
 
     try {
-      throw new Error("test");
+      // throw new Error("test");
       const response = await fetch(
         `/api/cars/${encodeURIComponent(vin)}/seller-message`,
         {
