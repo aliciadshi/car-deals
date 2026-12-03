@@ -1,3 +1,25 @@
+const listingPhoto = document.querySelector("#listing-photo");
+const listingPhotoImg = document.querySelector("#listing-photo-img");
+
+async function loadListingPhoto() {
+  const vin = listingPhoto?.dataset.vin;
+  if (!listingPhoto || !listingPhotoImg || !vin) return;
+
+  try {
+    const response = await fetch(`/api/cars/${encodeURIComponent(vin)}`);
+    if (!response.ok) return;
+    const data = await response.json();
+    const image = typeof data.image === "string" ? data.image.trim() : "";
+    if (!image) return;
+    listingPhotoImg.src = image;
+    listingPhoto.hidden = false;
+  } catch {
+    listingPhoto.hidden = true;
+  }
+}
+
+loadListingPhoto();
+
 const generateBtn = document.querySelector("#generate-lowball-btn");
 const modal = document.querySelector("#lowball-modal");
 const closeBtn = document.querySelector("#close-modal-btn");
