@@ -1,122 +1,176 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{{ title }}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Work+Sans:wght@400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/detail-static/detail.css">
-    <link rel="stylesheet" href="/detail-static/message-modal.css">
-</head>
-<body>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Work+Sans:wght@400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/detail-static/detail.css" />
+    <link rel="stylesheet" href="/detail-static/message-modal.css" />
+  </head>
+  <body>
     <main class="detail">
-        {% if not car %}
-        <p class="unavailable">This car is not for sale.</p>
-        <p><a class="back" href="/browse">← Back to results</a></p>
+      {% if not car %}
+      <p class="unavailable">This car is not for sale.</p>
+      <p><a class="back" href="/browse">← Back to results</a></p>
+      {% else %}
+      <header class="car-header">
+        <div class="identity">
+          <a class="back" href="/browse">← Back to results</a>
+          <h1>{{ title }}</h1>
+          <p class="subtitle">{{ subtitle }}</p>
+        </div>
+        <div class="header-actions">
+          <button
+            type="button"
+            id="generate-lowball-btn"
+            class="offer-button"
+            data-vin="{{ car.vin }}"
+          >
+            Generate lowball message
+          </button>
+          <div class="asking-price">
+            <p>ASKING PRICE</p>
+            <p class="price">{{ format_money(car.price) }}</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="summary" aria-label="Vehicle summary">
+        <div>
+          <p>YEAR</p>
+          <p class="summary-value">{{ car.year or "—" }}</p>
+        </div>
+        <div>
+          <p>MILEAGE</p>
+          <p class="summary-value">{{ format_miles(car.mileage) }}</p>
+        </div>
+        <div>
+          <p>LOCATION</p>
+          <p class="summary-value">{{ car.location or "—" }}</p>
+        </div>
+        <div>
+          <p>MAKE &amp; MODEL</p>
+          <p class="summary-value">{{ car.make }} {{ car.model }}</p>
+        </div>
+      </section>
+      <div class="photo-container">
+        <section
+          class="photo"
+          id="listing-photo"
+          data-vin="{{ car.vin }}"
+          hidden
+        >
+          <img id="listing-photo-img" alt="{{ title }}" />
+        </section>
+      </div>
+
+      <section class="charts">
+        <article class="chart">
+          <h2>{{ car.make }} {{ car.model }} estimated depreciation</h2>
+          <p class="chart-subtitle">Estimated resale value by vehicle age</p>
+          {% if depreciation_chart %}
+          <img
+            class="chart-image"
+            src="{{ depreciation_chart }}"
+            alt="Estimated resale value by vehicle age"
+          />
+          {% else %}
+          <p class="chart-subtitle">MSRP is not available for this car.</p>
+          {% endif %}
+        </article>
+
+        <article class="chart">
+          <h2>Price vs. mileage</h2>
+          <p class="chart-subtitle">
+            Comparable {{ car.make }} {{ car.model }} listings
+          </p>
+          {% if price_mileage_chart %}
+          <img
+            class="chart-image"
+            src="{{ price_mileage_chart }}"
+            alt="Price versus mileage for comparable listings"
+          />
+          {% else %}
+          <p class="chart-subtitle">
+            Price and mileage are not available for this car.
+          </p>
+          {% endif %}
+        </article>
+      </section>
+
+      <section class="similar">
+        <div class="similar-heading">
+          <h2>Similar {{ car.model }} listings</h2>
+          <p id="listing-count">{{ similar|length }} listings</p>
+        </div>
+        <div class="similar-columns" role="row">
+          <span>Year</span>
+          <span>Vehicle</span>
+          <span>Mileage</span>
+          <span>Price</span>
+          <span>Location</span>
+        </div>
+        {% for item in similar %}
+        <a class="similar-row" href="/detail?vin={{ item.vin | urlencode }}">
+          <span>{{ item.year or "—" }}</span>
+          <span>{{ item.make }} {{ item.model }}</span>
+          <span>{{ format_miles(item.mileage) }}</span>
+          <span>{{ format_money(item.price) }}</span>
+          <span>{{ item.location or "—" }}</span>
+        </a>
         {% else %}
-        <header class="car-header">
-            <div class="identity">
-                <a class="back" href="/browse">← Back to results</a>
-                <h1>{{ title }}</h1>
-                <p class="subtitle">{{ subtitle }}</p>
-            </div>
-            <div class="header-actions">
-                <button type="button" id="generate-lowball-btn" class="offer-button" data-vin="{{ car.vin }}">Generate lowball message</button>
-                <div class="asking-price">
-                    <p>ASKING PRICE</p>
-                    <p class="price">{{ format_money(car.price) }}</p>
-                </div>
-            </div>
-        </header>
-
-        <section class="summary" aria-label="Vehicle summary">
-            <div>
-                <p>YEAR</p>
-                <p class="summary-value">{{ car.year or "—" }}</p>
-            </div>
-            <div>
-                <p>MILEAGE</p>
-                <p class="summary-value">{{ format_miles(car.mileage) }}</p>
-            </div>
-            <div>
-                <p>LOCATION</p>
-                <p class="summary-value">{{ car.location or "—" }}</p>
-            </div>
-            <div>
-                <p>MAKE &amp; MODEL</p>
-                <p class="summary-value">{{ car.make }} {{ car.model }}</p>
-            </div>
-        </section>
-
-        <section class="charts">
-            <article class="chart">
-                <h2>{{ car.make }} {{ car.model }} estimated depreciation</h2>
-                <p class="chart-subtitle">Estimated resale value by vehicle age</p>
-                {% if depreciation_chart %}
-                <img class="chart-image" src="{{ depreciation_chart }}" alt="Estimated resale value by vehicle age">
-                {% else %}
-                <p class="chart-subtitle">MSRP is not available for this car.</p>
-                {% endif %}
-            </article>
-
-            <article class="chart">
-                <h2>Price vs. mileage</h2>
-                <p class="chart-subtitle">Comparable {{ car.make }} {{ car.model }} listings</p>
-                {% if price_mileage_chart %}
-                <img class="chart-image" src="{{ price_mileage_chart }}" alt="Price versus mileage for comparable listings">
-                {% else %}
-                <p class="chart-subtitle">Price and mileage are not available for this car.</p>
-                {% endif %}
-            </article>
-        </section>
-
-        <section class="similar">
-            <div class="similar-heading">
-                <h2>Similar {{ car.model }} listings</h2>
-                <p id="listing-count">{{ similar|length }} listings</p>
-            </div>
-            <div class="similar-columns" role="row">
-                <span>Year</span>
-                <span>Vehicle</span>
-                <span>Mileage</span>
-                <span>Price</span>
-                <span>Location</span>
-            </div>
-            {% for item in similar %}
-            <a class="similar-row" href="/detail?vin={{ item.vin | urlencode }}">
-                <span>{{ item.year or "—" }}</span>
-                <span>{{ item.make }} {{ item.model }}</span>
-                <span>{{ format_miles(item.mileage) }}</span>
-                <span>{{ format_money(item.price) }}</span>
-                <span>{{ item.location or "—" }}</span>
-            </a>
-            {% else %}
-            <p class="chart-subtitle">No similar listings are for sale.</p>
-            {% endfor %}
-        </section>
-        {% endif %}
+        <p class="chart-subtitle">No similar listings are for sale.</p>
+        {% endfor %}
+      </section>
+      {% endif %}
     </main>
     {% if car %}
-    <dialog id="lowball-modal" class="message-modal" aria-labelledby="lowball-modal-title">
-        <div class="modal-card">
-            <div class="modal-header">
-                <h2 id="lowball-modal-title">Lowball message</h2>
-                <button type="button" id="close-modal-btn" class="modal-close" aria-label="Close popup">&times;</button>
-            </div>
-            <div class="modal-body">
-                <p id="message-error" class="modal-error" role="alert" hidden></p>
-                <div class="message-box">
-                    <div class="message-box-bar">
-                        <button type="button" id="copy-message-btn" class="copy-button" disabled>Copy</button>
-                    </div>
-                    <p id="generated-message" class="generated-message" aria-live="polite"></p>
-                </div>
-            </div>
+    <dialog
+      id="lowball-modal"
+      class="message-modal"
+      aria-labelledby="lowball-modal-title"
+    >
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="lowball-modal-title">Lowball message</h2>
+          <button
+            type="button"
+            id="close-modal-btn"
+            class="modal-close"
+            aria-label="Close popup"
+          >
+            &times;
+          </button>
         </div>
+        <div class="modal-body">
+          <p id="message-error" class="modal-error" role="alert" hidden></p>
+          <div class="message-box">
+            <div class="message-box-bar">
+              <button
+                type="button"
+                id="copy-message-btn"
+                class="copy-button"
+                disabled
+              >
+                Copy
+              </button>
+            </div>
+            <p
+              id="generated-message"
+              class="generated-message"
+              aria-live="polite"
+            ></p>
+          </div>
+        </div>
+      </div>
     </dialog>
     {% endif %}
-    <script src="/detail-static/detail.js?v=3" defer></script>
-</body>
+    <script src="/detail-static/detail.js?v=4" defer></script>
+  </body>
 </html>
